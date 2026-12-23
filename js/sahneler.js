@@ -219,7 +219,7 @@ S.push({ gecis: 2, sure: 1, ot: [8.2], ipucu: [[[0, 'vuu', .9]]], gir() { gunEl 
 /* 14 — Ses: karanlık, yalnız dalga */
 S.push({ gecis: 11, sure: 1.7, durak: 6, ot: [3, 7.4], ipucu: [[[.9, () => KM.ses.muzik(true)]], [[.02, () => KM.ses.anons()]]], cikis() { KM.ses.muzik(false); }, vurus(b, ileri) { if (!ileri) KM.ses.muzik(true); }, ciz(c) {
   const t = c.t, g = c.b ? ar(t, 1.1, 1.5) * (1 - ar(t, 6.3, 7)) : 0; KM.ses.seviye(vu, c.T, g); const f = c.b ? Math.max(.42 * ar(t, 6.6, 7.2), g) : 0; const y = kutu('ses-durum'); KM.duvar('ses', { t: c.T, adim: 15, vu, p: c.b ? Math.max(g, ar(t, 0, .3) * .35 * (1 - g)) * 1 + 0 * f : 0, p2: (c.b ? .30 : .36) * yum(ar(c.st, 1.1, 2.4)), pix: [.5, dikey() ? .42 : .475] }); },
-  dom(c) { const Z = [1.3, 2.88, 4.36, 5.38]; $$('#ses-anons span').forEach((e, i) => e.classList.toggle('soyle', c.b > 0 && c.t >= Z[i])); D('ses-durum').textContent = c.b === 0 ? 'Mağaza müziği' : c.t < 6.6 ? 'Anons' : 'Müzik devam ediyor'; } });
+  dom(c) { const Z = [1.3, 3.17, 4.54, 5.2]; $$('#ses-anons span').forEach((e, i) => e.classList.toggle('soyle', c.b > 0 && c.t >= Z[i])); D('ses-durum').textContent = c.b === 0 ? 'Mağaza müziği' : c.t < 6.6 ? 'Anons' : 'Müzik devam ediyor'; } });
 
 /* 15 — Pro-Inter: 31 metre boyunca uçuş */
 S.push({ gecis: 5, sure: .8, ot: [5.4], ipucu: [[[0, 'vuu', 3.2], [3.3, 'akor']]], ciz(c) {
