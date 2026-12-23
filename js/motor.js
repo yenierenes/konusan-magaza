@@ -70,6 +70,7 @@ void main(){ vUv=aP; vec2 p=(uRect.xy+aP*uRect.zw)/uRes*2.-1.; gl_Position=vec4(
 const ORTAK = `
 float hs(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float hs1(float x){ return fract(sin(x*127.1)*43758.5453); }
+float sq(float x){ return x*x; }
 vec3 marka(float t){ t=clamp(t,0.,1.); vec3 a=vec3(1.,.42,.102),b=vec3(.875,.09,.435),c=vec3(.467,.157,.847); return t<.52?mix(a,b,t/.52):mix(b,c,(t-.52)/.48); }
 float kutu(vec2 f,float r){ vec2 d=abs(f-.5); float m=max(d.x,d.y); float w=fwidth(m)+.0001; return 1.-smoothstep(r-w,r+w*.2,m); }
 `;
@@ -89,7 +90,7 @@ void main(){
     vec2 pc=(floor(uPix/uPitch)+.5)*uPitch; float d=distance(c,pc)/uSize.y;
     float nefes=.86+.14*sin(uT*2.1);
     vec3 is=vec3(1.,.42,.10)*exp(-d*10.)*1.15+vec3(.875,.09,.435)*exp(-d*4.6)*.52+vec3(.467,.157,.847)*exp(-d*2.5)*.34;
-    float hal=0.; for(int i=0;i<2;i++){ float r=fract(uT*.16+float(i)*.5); hal+=exp(-pow((d-r*1.5)*26.,2.))*(1.-r)*.5; }
+    float hal=0.; for(int i=0;i<2;i++){ float r=fract(uT*.16+float(i)*.5); hal+=exp(-sq((d-r*1.5)*26.))*(1.-r)*.5; }
     is+=vec3(1.,.42,.3)*hal*.35;
     col+=is*uP*nefes*(k*(.62+.5*ust)+.035);
     float df=distance(c,uFare)/uSize.y; col+=marka(n.x)*exp(-df*13.)*.42*k*uP2;
@@ -99,7 +100,7 @@ void main(){
     float a=smoothstep(cephe,cephe-.16,d+hs(id)*.12);
     float ton=clamp(n.x*.62+n.y*.38+.05*sin(uT*.5+n.x*5.),0.,1.);
     vec3 m=marka(ton); float par=.84+.16*sin(uT*1.7+hs(id)*6.28+d*7.);
-    float on=exp(-pow((d-cephe)*11.,2.));
+    float on=exp(-sq((d-cephe)*11.));
     vec2 iu=(c-uInkR.xy)/uInkR.zw; float y=0.;
     if(iu.x>0.&&iu.x<1.&&iu.y>0.&&iu.y<1.) y=texture(uInk,iu).r;
     vec2 q=abs(c-(uSessiz.xy+uSessiz.zw*.5))-uSessiz.zw*.5; float ic=1.-smoothstep(0.,uPitch*1.2,max(q.x,q.y));
@@ -110,7 +111,7 @@ void main(){
   } else if(uKind==2){                       // boş ekran: ölü paneller
     vec2 kab=px/(uPitch*24.); vec2 kf=abs(fract(kab)-.5); float dik=smoothstep(.4975,.5,max(kf.x,kf.y));
     vec2 kid=floor(kab); col*=.72+.10*hs(kid); col=mix(col,vec3(.02),dik);
-    float par2=exp(-pow((n.x+n.y*.4-fract(uT*.07)*2.2+.3)*5.,2.)); col+=vec3(.05,.05,.062)*par2*k;
+    float par2=exp(-sq((n.x+n.y*.4-fract(uT*.07)*2.2+.3)*5.)); col+=vec3(.05,.05,.062)*par2*k;
     if(uP>0.){ float a=smoothstep(0.,.25,uP*1.5-n.y*.3-hs(kid)*.5); col+=uRenk*.10*a*k*(1.-.4*n.y); }
   } else if(uKind==3){                       // yayın günü: gökyüzü (uP: 0 sabah, 1 akşam)
     float s=uP; vec3 gb=mix(vec3(.46,.20,.12),vec3(.12,.17,.30),smoothstep(0.,.35,s)); gb=mix(gb,vec3(.30,.07,.24),smoothstep(.55,.92,s)); gb=mix(gb,vec3(.10,.05,.20),smoothstep(.93,1.,s));
@@ -121,7 +122,7 @@ void main(){
   } else if(uKind==4){                       // ses: LED sütunlar
     float x=n.x*64.; int i=int(clamp(floor(x),0.,63.)); float v=uVu[i];
     float h=abs(n.y-uPix.y)*2.; float yan=step(h,v*uP2);
-    float orta=exp(-pow((n.x-.5)*2.1,2.));
+    float orta=exp(-sq((n.x-.5)*2.1));
     vec3 m=mix(vec3(.42,.39,.47),marka((n.x-.18)/.64),uP); m=mix(vec3(.42,.39,.47),m,mix(1.,orta,.4));
     float uc=smoothstep(v*uP2-.10,v*uP2,h);
     col=mix(col,m*(.72+.5*uc),k*yan); col+=marka(n.x)*exp(-h*3.2)*v*uP*.10*k; e=k*yan*uP*(.32+.4*uc);
@@ -192,7 +193,7 @@ void main(){
       if(uQC[i].w>0.) iu=vec2(fract(R.x+sc.x*R.z+uT*R.w),R.y+sc.y*uQC[i].w); else iu=vec2(R.x+sc.x*R.z,R.y+sc.y*R.w);
       vec3 im=textureLod(uInk,iu,1.).rgb; vec3 iy=im*dm*1.12+vec3(.012); ph=mix(ph,iy,sil);
     }
-    vec3 y=mix(kap,ph,ya*tit); y+=vec3(1.,.9,.8)*exp(-pow((yo-.1)*7.,2.))*.5;
+    vec3 y=mix(kap,ph,ya*tit); y+=vec3(1.,.9,.8)*exp(-sq((yo-.1)*7.))*.5;
     float m=(1.-ort); qcol=mix(qcol,y,m); ic=max(ic,m); qe=max(qe,m*ya*tit*(.16+.26*ink));
   }
   vec3 dis=col*mix(uNight,vec3(1.),clamp(isik,0.,1.3));
@@ -219,8 +220,8 @@ void main(){
   vec3 kag=mix(vec3(.957,.941,.914),vec3(.925,.905,.872),ic*.9); kag=mix(kag*.972,kag,k); kag=mix(vec3(.957,.941,.914),kag,uz);
   vec3 top=vec3(0.); float gm=0.;
   for(int i=0;i<7;i++){ vec2 q=max(abs(c-uL[i].xy)-uL[i].zw,0.); float d=length(q); float a=exp(-d*1.75)*.62+exp(-d*.7)*.16; top+=uLR[i]*a*uOn[i+1];
-    float r=fract(uT*.33+float(i)*.17); float h=exp(-pow((d-r*2.6)*9.,2.))*(1.-r); top+=uLR[i]*h*.55*uOn[i+1]*uSes; gm=max(gm,a*uOn[i+1]); }
-  float dm=distance(c,uMus.xz); vec3 mb=vec3(1.,.96,.9)*(exp(-dm*4.2)*.55); float r=fract(uT*.42); mb+=vec3(.7,.68,.72)*exp(-pow((dm-r*1.5)*10.,2.))*pow(1.-r,2.)*.42;
+    float r=fract(uT*.33+float(i)*.17); float h=exp(-sq((d-r*2.6)*9.))*(1.-r); top+=uLR[i]*h*.55*uOn[i+1]*uSes; gm=max(gm,a*uOn[i+1]); }
+  float dm=distance(c,uMus.xz); vec3 mb=vec3(1.,.96,.9)*(exp(-dm*4.2)*.55); float r=fract(uT*.42); mb+=vec3(.7,.68,.72)*exp(-sq((dm-r*1.5)*10.))*pow(1.-r,2.)*.42;
   kor+=(top*uIsik+mb*uMusG)*(k*.95+.05);
   kag=mix(kag,kag*(1.-(1.-top)*.0)-(1.-top/max(gm,.001))*gm*.55,step(.001,gm)); kag-=vec3(.10,.09,.05)*exp(-dm*4.)*uMusG;
   o=vec4(mix(kor,kag,uKagit),dot(top,vec3(.33))*.10*(1.-uKagit)*uIsik);
@@ -261,7 +262,7 @@ void main(){
   vec2 u=vec2(fract(c.x+uKay),c.y); vec2 us=vec2(vUv.x+uKay,vUv.y);
   vec3 t=mix(textureGrad(uTex,vec2(fract(us.x),us.y),dFdx(vUv),dFdy(vUv)).rgb,textureLod(uTex,u,0.).rgb,nk);
   vec2 d=abs(lf-.5); float nm=1.-smoothstep(.36,.47,length(d)); vec3 col=mix(t,t*(nm*1.55+.05),nk);
-  float yan=smoothstep(uAc-.02,uAc-.05,vUv.x); float on=exp(-pow((vUv.x-uAc)*40.,2.)); col=mix(vec3(.03,.028,.036),col,yan)+vec3(1.,.8,.6)*on*step(.001,uAc)*step(uAc,1.02);
+  float yan=smoothstep(uAc-.02,uAc-.05,vUv.x); float on=exp(-sq((vUv.x-uAc)*40.)); col=mix(vec3(.03,.028,.036),col,yan)+vec3(1.,.8,.6)*on*step(.001,uAc)*step(uAc,1.02);
   float uz=exp(-max(distance(vW,uEye)-6.,0.)*uSis); col=mix(vec3(.075,.070,.086),col*uKis,uz*mix(1.,smoothstep(1.,0.,1.-vUv.y)*.8,uYans));
   o=vec4(col,mix(.30,0.,uYans)*yan*uz*dot(col,vec3(.33)));
   if(uYans>0.) o.a=0.;

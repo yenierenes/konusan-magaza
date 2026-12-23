@@ -14,6 +14,7 @@ S.baslat = function () {
   if (window.MEDYA && MEDYA.ses_anons) { const b = atob(MEDYA.ses_anons), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); c.decodeAudioData(u.buffer, x => anonsBuf = x, () => {}); }
   muzikYap();
 };
+document.addEventListener('visibilitychange', () => { if (c) document.hidden ? c.suspend() : c.resume(); });
 S.degistir = function () { acik = !acik; if (c) sus.gain.setTargetAtTime(acik ? 1 : 0, c.currentTime, .05); return acik; };
 const tamam = () => c && c.state === 'running';
 function ton(f, t, s, v, tip = 'sine', hed) { const o = c.createOscillator(), g = c.createGain(); o.type = tip; o.frequency.setValueAtTime(f, t); if (hed) o.frequency.exponentialRampToValueAtTime(hed, t + s); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + s); o.connect(g); g.connect(ana); o.start(t); o.stop(t + s + .02); }
@@ -42,7 +43,7 @@ function muzikYap() {
   o.startRendering().then(b => { muzikBuf = b; if (S._bekle) { S._bekle = false; S.muzik(true); } });
 }
 S.muzik = function (ac) {
-  if (!c) return; if (ac) { if (muzikS) { muzikK.gain.setTargetAtTime(.75, c.currentTime, .3); return; } if (!muzikBuf) { S._bekle = true; return; } muzikS = c.createBufferSource(); muzikS.buffer = muzikBuf; muzikS.loop = true; muzikK = c.createGain(); muzikK.gain.value = 0; muzikK.gain.setTargetAtTime(.75, c.currentTime, .5); muzikS.connect(muzikK); muzikK.connect(ana); muzikS.start(); }
+  if (!c) return; if (ac) { if (anonsS) { try { anonsS.stop(); } catch (e) {} anonsS = null; muzikK && muzikK.gain.cancelScheduledValues(c.currentTime); } if (muzikS) { muzikK.gain.setTargetAtTime(.75, c.currentTime, .3); return; } if (!muzikBuf) { S._bekle = true; return; } muzikS = c.createBufferSource(); muzikS.buffer = muzikBuf; muzikS.loop = true; muzikK = c.createGain(); muzikK.gain.value = 0; muzikK.gain.setTargetAtTime(.75, c.currentTime, .5); muzikS.connect(muzikK); muzikK.connect(ana); muzikS.start(); }
   else { S._bekle = false; if (anonsS) { try { anonsS.stop(); } catch (e) {} anonsS = null; } if (muzikS) { const s = muzikS; muzikK.gain.setTargetAtTime(0, c.currentTime, .12); setTimeout(() => { try { s.stop(); } catch (e) {} }, 700); muzikS = null; } }
 };
 let anonsS = null;

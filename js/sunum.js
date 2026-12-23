@@ -37,8 +37,8 @@ function kare() {
   if (c.ileri && s.ipucu && s.ipucu[b]) { const L = s.ipucu[b]; while (c.caldi < L.length && c.t >= L[c.caldi][0]) { const [z, fn, a1, a2] = L[c.caldi++]; if (typeof fn === 'function') fn(); else KM.ses[fn] && KM.ses[fn](a1, a2); } }
   if (glVar) {
     let g = null; if (gecis) { const p = (T - gecis.bas) / gecis.sure; if (p >= 1) gecis = null; else g = { tur: gecis.tur, p, org: gecis.org }; }
+    if (!sabit && !g && dt < .5 && !document.hidden) { say++; if (dt > .045) yavas++; if (say >= 90) { if (yavas > 55 && KM.olcu().kalite > .5) KM.kaliteAyarla(Math.max(.5, KM.olcu().kalite - .2)); say = yavas = 0; } }
     KM.boyut(); KM.kareCiz(() => s.ciz(c), g, T);
-    if (!sabit && dt < .5 && !document.hidden) { say++; if (dt > .030) yavas++; if (say >= 90) { if (yavas > 55 && KM.olcu().kalite > .5) KM.kaliteAyarla(Math.max(.5, KM.olcu().kalite - .2)); say = yavas = 0; } }
   }
   s.dom && s.dom(c);
 }
@@ -57,7 +57,9 @@ function arayuz() {
   notYaz();
 }
 let gizle; function goster() { govde.classList.add('kumanda-acik'); clearTimeout(gizle); gizle = setTimeout(() => govde.classList.remove('kumanda-acik'), 2600); }
-addEventListener('pointermove', goster); addEventListener('pointerdown', goster);
+addEventListener('pointermove', goster); let gizliydi = false;
+addEventListener('pointerdown', e => { gizliydi = e.pointerType !== 'mouse' && !govde.classList.contains('kumanda-acik') && !$('#kumanda').contains(document.activeElement); goster(); }, true);
+['mousedown', 'click'].forEach(o => addEventListener(o, e => { if (gizliydi && e.detail && e.target.closest('#kumanda')) { e.preventDefault(); e.stopPropagation(); } }, true));
 function tamEkran() { const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const f = kok.requestFullscreen || kok.webkitRequestFullscreen; if (f) { const r = f.call(kok); r && r.catch && r.catch(() => {}); } } }
 function sesDegis() { KM.ses.baslat(); const a = KM.ses.degistir(); const d = $('#d-ses'); d.setAttribute('aria-pressed', a); d.setAttribute('aria-label', a ? 'Sesi kapat' : 'Sesi aç'); goster(); }
 $('#d-tam').addEventListener('click', tamEkran); $('#d-ses').addEventListener('click', sesDegis); $('#d-genel').addEventListener('click', genel); const notVar = !!$('.sahne aside') && !!$('#d-not'); if (notVar) $('#d-not').addEventListener('click', notAc); // yayın kopyasında not yoktur
@@ -101,6 +103,8 @@ function tus(e) {
   else if (k === 'f' || k === 'F') tamEkran(); else if (k === 'm' || k === 'M') sesDegis(); else if (k === 'o' || k === 'O') genel(); else if (k === 'n' || k === 'N') notAc();
 }
 addEventListener('keydown', tus);
+addEventListener('click', e => { const d = e.detail > 0 && e.target.closest('button'); if (d && !d.closest('#an-liste')) d.blur(); }); // fareyle basılan düğme boşluk tuşunu tutmasın
+G.addEventListener('close', () => $('#d-genel').blur());
 let dx = 0, dy = 0, dz = 0, surukle = false, yyBas = false;
 let tk = 0; addEventListener('wheel', e => { if (!hazir || G.open || e.ctrlKey || Math.abs(e.deltaY) < 8 || performance.now() < tk) return; tk = performance.now() + 750; e.deltaY > 0 ? ileri() : geri(); }, { passive: true });
 addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; dz = saat(); const dg = e.target.closest('button,a,input,label,nav,dialog'); surukle = !!dg && !(e.pointerType === 'touch' && dg.closest('#an-liste')); yyBas = !!e.target.closest('#yy'); });
@@ -124,11 +128,11 @@ async function medyaYukle(ilerle) {
 }
 const betik = u => new Promise((t, r) => { const s = document.createElement('script'); s.src = u; s.onload = t; s.onerror = r; document.head.append(s); });
 async function basla_() {
-  const kare_ = [...$('.acilis-kare').children], ilerle = p => kare_.slice(0, Math.round(p * 18)).forEach(x => x.classList.add('yan')); await medyaYukle(ilerle); const ad = Object.keys(window.MEDYA || {}).filter(k => !k.startsWith('ses_')); let n = 0; const im = {};
+  const kare_ = [...$('.acilis-kare').children], ilerle = p => kare_.slice(0, Math.round(p * 18)).forEach(x => x.classList.add('yan')); await medyaYukle(ilerle).catch(() => {}); const ad = Object.keys(window.MEDYA || {}).filter(k => !k.startsWith('ses_')); let n = 0; const im = {};
   await Promise.all([document.fonts.load('700 40px "Space Grotesk"', 'ĞŞİ₺'), document.fonts.load('600 40px "Space Grotesk"', 'ĞŞİ₺'), document.fonts.load('400 20px Manrope', 'ğşı'), document.fonts.load('600 20px Manrope', 'ğşı')]).catch(() => {});
   KM.domKur();
-  try { if (!soru.has('glsiz')) glVar = KM.kur($('#tuval')); } catch (e) { console.error(e); glVar = false; }
-  if (glVar) { await Promise.all(ad.map(async k => { im[k] = await coz(k); n++; })); for (const k of ad) KM.tex[k] = KM.doku(im[k]); KM.sahneKur(im); KM.tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); }); }
+  try { if (window.MEDYA && !soru.has('glsiz')) glVar = KM.kur($('#tuval')); } catch (e) { console.error(e); glVar = false; }
+  if (glVar) { await Promise.all(ad.map(async k => { im[k] = await coz(k); n++; })); for (const k of ad) KM.tex[k] = KM.doku(im[k]); KM.sahneKur(im); KM.tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); let n = 9; try { n = +sessionStorage.kmGl || 0; sessionStorage.kmGl = n + 1; } catch (x) {} if (n < 1) return location.reload(); soru.set('glsiz', ''); location.replace('?' + soru + location.hash); }); setTimeout(() => { try { sessionStorage.removeItem('kmGl'); } catch (x) {} }, 6e4); }
   else { kok.classList.add('gl-yok'); $$('.ph').forEach(p => p.style.backgroundImage = `url(medya/${p.dataset.foto}.jpg)`); KM.S.forEach(s => { s.ciz = () => {}; }); }
   if (sabit) kok.classList.add('sabit');
   const h = location.hash.slice(1).split('.').map(Number); hazir = true; $('#acilis').classList.add('bitti'); setTimeout(() => $('#acilis').remove(), 500);
