@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konuşan Mağaza | NuansLED</title>
+<meta name="description" content="Ekran, etiket ve ses sistemleriyle mağaza içi iletişim">
+<meta name="theme-color" content="#19171C">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Konuşan Mağaza | NuansLED">
+<meta property="og:description" content="Ekran, etiket ve ses sistemleriyle mağaza içi iletişim">
+<meta property="og:image" content="https://yenierenes.github.io/konusan-magaza/medya/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="medya/nuansled_isaret.svg">
+<link rel="stylesheet" href="css/sunum.css">
+</head>
+<body>
+<canvas id="tuval" aria-hidden="true"></canvas>
+
+<div id="acilis" role="status" data-boy="6265113"><div class="acilis-ic"><p class="marka"><img src="medya/nuansled_isaret.svg" alt=""><span>NUANS<b>LED</b></span></p><div class="acilis-kare" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Sunum yükleniyor</p></div></div>
+<p id="ipucu">İlerlemek için tıklayın ya da → tuşuna basın</p>
+<p id="yatay">Telefonu dik tutunca yazılar büyür</p>
+
+<main id="sahneler">
+
+<!-- 1 -->
+<section class="sahne" id="s-kapak" data-ad="Kapak">
+  <p class="marka gir solar" style="--d:.2s"><img src="medya/nuansled_isaret.svg" alt=""><span>NUANS<b>LED</b></span></p>
+  <div class="kapak-metin">
+    <h1 id="kapak-baslik"><span>Konuşan</span> <span>Mağaza</span></h1>
+    <p class="gir yuksel" style="--d:2.2s">Ekran, etiket ve ses sistemleriyle mağaza içi iletişim</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sahne" id="s-sessizlik" data-ad="Mağaza susuyor">
+  <h2 class="sess-bas"><span class="gir harf" style="--d:.5s">Müşteri içeride.</span> <span class="gir sonuk" style="--d:2.1s">Mağaza susuyor.</span></h2>
+  <p class="sess-alt gir yuksel" style="--d:3.2s">Reklamı gördü, yola çıktı, kapıdan girdi. Bundan sonrasını ona yalnızca mağazanız anlatabilir.</p>
+</section>
+
+<!-- 3 -->
+<section class="sahne acik" id="s-kanit" data-ad="Kanıt">
+  <h2 class="gir perde" style="--d:.35s">Doğru yerdeki ekran satar.</h2>
+  <div class="kanit-rakam" id="rakam" role="img" aria-label="+%8,1"><span>+%8,1</span></div>
+  <p class="kanit-acik gir yuksel" style="--d:2.7s">Ekranda gösterilen ürünün satın alınma olasılığı bu kadar arttı. Ekran ürüne yaklaştıkça etki büyüdü.</p>
+  <dl class="kanit-veri">
+    <div class="gir cizgi" style="--d:.7s"><dd data-say="237">237</dd><dt>saha deneyi</dt></div>
+    <div class="gir cizgi" style="--d:2.1s"><dd data-say="30" data-on="~" data-son=" mn">~30 mn</dd><dt>alışverişçi</dt></div>
+    <div class="gir cizgi" style="--d:2.3s"><dd data-say="10">10</dd><dt>mağaza</dt></div>
+    <div class="gir cizgi" style="--d:2.5s"><dd data-say="4" data-son=" yıl">4 yıl</dd><dt>ölçüm süresi</dt></div>
+  </dl>
+  <p class="kaynak gir solar" style="--d:3.1s">Kaynak: Herhausen, de Jong, Grewal, “In-Store Advertising with Digital Signage”, Journal of Marketing 90(3)</p>
+</section>
+
+<!-- 4 -->
+<section class="sahne" id="s-yol" data-ad="Müşterinin yolu">
+  <h2 class="gir harf" style="--d:.4s">Müşterinin yolu, mağazanın sesi.</h2>
+  <ul class="yol-etiket" id="yol-etiket">
+    <li data-i="1"><b>Cephe</b> çağırır</li><li data-i="2"><b>Giriş</b> karşılar</li><li data-i="3"><b>Tezgâh</b> iştah açar</li><li data-i="4"><b>Raf</b> ikna eder</li>
+    <li data-i="5"><b>Etiket</b> doğruyu söyler</li><li data-i="6"><b>Hoparlör</b> herkese ulaşır</li><li data-i="7"><b>Kasa</b> son sözü söyler</li>
+  </ul>
+  <p class="yol-alt gir yuksel" style="--d:5.2s">Otoparktan kasaya yedi ses. Her biri mağazanız adına tek bir şey söylüyor.</p>
+</section>
+
+<!-- 5 -->
+<section class="sahne" id="s-cephe" data-ad="Cephe">
+  <div class="ph ph-ana" id="ph-cephe" data-foto="cephe"></div>
+  <div class="ph ph-b1" id="ph-totem" data-foto="totem"></div>
+  <div class="ph ph-b1" id="ph-kafe" data-foto="kafe"></div>
+  <div class="soz">
+    <h2 class="gir buyuk-harf" style="--d:.9s">Cephe çağırır.</h2>
+    <p class="gir yuksel" style="--d:2.4s">Yoldan geçen, içeride ne olduğunu kapıya gelmeden görür. Haftanın fırsatı binanın üstünde.</p>
+  </div>
+  <div class="kit b1"><h3>LED cephe, totem ve tabela bandı</h3><p>Güneşte net görüntü, hava koşullarına dayanıklı gövde. Ölçü ve form binanıza göre.</p></div>
+  <span class="konsept">Konsept görsel</span>
+</section>
+
+<!-- 6 -->
+<section class="sahne" id="s-giris" data-ad="Giriş ve koridor">
+  <div class="ph" id="ph-giris" data-foto="giris"></div>
+  <div class="ph ph-b1" id="ph-koridor" data-foto="koridor"></div>
+  <div class="ph ph-b1" id="ph-kolon" data-foto="kolon"></div>
+  <div class="soz">
+    <h2><span class="gir kapi-sol" style="--d:.75s">Kapı karşılar,</span> <span class="gir kapi-sag" style="--d:.95s">koridor yön gösterir.</span></h2>
+    <p class="gir yuksel" style="--d:1.9s">İlk adımda günün fırsatı, koridorda aradığı reyon. Müşteri sormadan bulur.</p>
+  </div>
+  <div class="kit b1"><h3>Giriş totemi, askılı ekran, kolon ekranı</h3><p>Karşılama, kampanya ve yönlendirme aynı ekranda dönüşümlü yayınlanır.</p></div>
+  <span class="konsept">Konsept görsel</span>
+</section>
+
+<!-- 7 -->
+<section class="sahne" id="s-tezgah" data-ad="Tezgâh">
+  <div class="pano" id="pano"><div class="ph" id="ph-manav" data-foto="manav"></div><div class="ph" id="ph-firin" data-foto="firin"></div><div class="ph" id="ph-dolap" data-foto="dolap"></div></div>
+  <div class="soz">
+    <h2 class="gir satir-kay" style="--d:.8s">Tezgâh iştah açar.</h2>
+    <p class="gir yuksel" style="--d:1.6s">Kasap, manav, şarküteri, fırın. Müşterinin durup beklediği yerde ürün ve fiyat başının hemen üstünden akıyor.</p>
+  </div>
+  <div class="bant b1" id="tz-bant" role="img" aria-label="Pro-Inter kasap LED bandı"><i style="background-image:url(medya/b_kasap.jpg)"></i></div>
+  <div class="kit b1"><h3>LED bant ve dikey tezgâh ekranı</h3><p>Yakından net görüntü, istenen uzunluk ve köşe dönüşü. Pro-Inter’de bugün çalışan çözüm.</p></div>
+  <span class="konsept">Konsept görsel</span>
+</section>
+
+<!-- 8 -->
+<section class="sahne" id="s-raf" data-ad="Raf">
+  <div class="ph" id="ph-raf" data-foto="raf"></div>
+  <div class="ph ph-b1" id="ph-gondol" data-foto="gondol"></div>
+  <div class="soz">
+    <h2 class="gir piksel-ac" style="--d:2.2s">Raf ikna eder.</h2>
+    <p class="gir yuksel" style="--d:2.9s">Elini uzattığı an, ürünün hemen altında: fiyat, menşei, kampanya. Karar burada veriliyor.</p>
+  </div>
+  <div class="kit b1"><h3>Ürün altı ekranı</h3><p>Raf kenarı boyunca ince ekran. Fiyat, yeni ürün ve kampanya tam ürünün altında.</p></div>
+  <div class="kit kit-iki b1"><h3>Gondol başı ekranı</h3><p>Reyonun başında tek marka ya da tek kampanya. Tedarikçiye sunulabilecek bir reklam alanı.</p></div>
+  <span class="konsept">Konsept görsel</span>
+</section>
+
+<!-- 9 -->
+<section class="sahne" id="s-etiket" data-ad="Etiket">
+  <div class="soz">
+    <h2 class="gir eink" style="--d:.7s">Etiket hep doğruyu söyler.</h2>
+    <p class="gir eink" style="--d:1s">Fiyat merkezden değişir, bütün raflar aynı anda öğrenir. Rafta başka, kasada başka fiyat kalmaz.</p>
+    <p class="kanitcik gir eink" style="--d:1.3s">Walmart’a göre iki gün süren fiyat değişimi artık dakikalar alıyor (2024).</p>
+  </div>
+  <div class="et-duvar sadece0"><div class="et-izgara" id="et-izgara"></div>
+    <button type="button" id="et-dugme" class="dugme">Fiyatları merkezden değiştir</button>
+    <span class="not">Örnek etiketler, fiyatlar temsili</span></div>
+  <div class="et-foto b1">
+    <figure class="ef1"><img fetchpriority="low" src="medya/e_raf.jpg" alt="Market rafında dijital etiketler"><figcaption>Market rafı</figcaption></figure>
+    <figure class="ef2"><img fetchpriority="low" src="medya/e_boy.jpg" alt="Aynı ürün için iki farklı boyda dijital etiket"><figcaption>Farklı boylar</figcaption></figure>
+    <figure class="ef3"><img fetchpriority="low" src="medya/e_aski.jpg" alt="Askılı ürünlerde dijital etiket"><figcaption>Askılı ürün</figcaption></figure>
+    <figure class="ef4"><img fetchpriority="low" src="medya/e_manav.jpg" alt="Manav askısında dijital fiyat etiketi"><figcaption><b>Manav askısı</b><span>Ürün görseli sabit, fiyat ve menşei dijital.</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="sahne" id="s-kasa" data-ad="Kasa">
+  <div class="soz">
+    <h2 class="gir fis" style="--d:.6s">Kasa son sözü söyler.</h2>
+    <p class="gir yuksel" style="--d:1.2s">Sırada geçen birkaç dakika, sepete girecek son ürün için en iyi zaman.</p>
+  </div>
+  <div class="kasa-ekran" id="kasa-ekran">
+    <div class="ke-sol"><p class="ke-k">Sepetiniz</p><ul><li>Filtre kahve 250 g</li><li>Süt 1 L</li><li>Tam buğday ekmek</li></ul><p class="ke-k ke-t">Toplam</p><p class="ke-top" id="ke-top">312,40 ₺</p><i class="ke-tara" aria-hidden="true"></i></div>
+    <div class="ke-sag"><p class="ke-k">Kahvenin yanına</p><h3>Bitter çikolata</h3><p class="ke-fiyat">24,90 ₺</p><p>Kasanın hemen solunda.</p></div>
+    <span class="not">Örnek ekran tasarımı</span>
+  </div>
+  <div class="kasa-uc b1"><div><h3>Son fırsatı göster</h3><p>Sepete bir ürün daha.</p></div><div><h3>Sadakat kartını hatırlat</h3><p>Kart sormak kasiyerin değil, ekranın işi.</p></div><div><h3>Bir sonraki ziyareti başlat</h3><p>Yarın başlayan kampanyayı bugünden duyur.</p></div></div>
+</section>
+
+<!-- 11 -->
+<section class="sahne acik" id="s-analiz" data-ad="Analiz">
+  <div class="an-sol">
+    <h2 class="gir perde" style="--d:.5s">Önce mağazayı dinliyoruz.</h2>
+    <p class="gir yuksel" style="--d:1.1s">Müşteri nereden giriyor, nerede duruyor, neye kaç metreden bakıyor? Önce bunu çıkarıyor, sonra hangi noktaya ne gerektiğine karar veriyoruz.</p>
+  </div>
+  <div class="an-liste" id="an-liste">
+    <div class="an-bas gir solar" style="--d:1.3s"><span>Mağazada gördüğümüz</span><span>Önerdiğimiz</span></div>
+    <button type="button" data-i="1" class="gir an-satir" style="--d:1.6s"><span>Yoldan geçen içeri girmiyor</span><b>Cephe LED’i ya da totem</b></button>
+    <button type="button" data-i="3" class="gir an-satir" style="--d:2.3s"><span>Tezgâhta kuyruk var, kampanya fark edilmiyor</span><b>Tezgâh üstü LED bant</b></button>
+    <button type="button" data-i="4" class="gir an-satir" style="--d:3s"><span>Yeni ürün rafta kayboluyor</span><b>Ürün altı ekranı</b></button>
+    <button type="button" data-i="5" class="gir an-satir" style="--d:3.7s"><span>Fiyatlar sık değişiyor</span><b>Dijital etiket</b></button>
+    <button type="button" data-i="6" class="gir an-satir" style="--d:4.4s"><span>Kampanya gün içinde değişiyor</span><b>Sesli anons</b></button>
+    <p class="an-son gir perde" style="--d:5.6s">Gerekmeyen yere ekran koymuyoruz.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="sahne" id="s-icerik" data-ad="İçerik">
+  <div class="sinyal sadece0" id="sinyal" aria-hidden="true">Sinyal yok</div>
+  <div class="soz">
+    <h2 class="gir solar" style="--d:.9s">Boş ekran, pahalı bir duvardır.</h2>
+    <p class="b1">Ekranı kurup gitmiyoruz. Ürün görseli, fiyat akışı, kampanya videosu ve marka filmi aynı ekipten çıkıyor.</p>
+    <p class="b1 iki">Her içerik, yayınlanacağı ekranın ölçüsüne göre ayrı hazırlanıyor.</p>
+  </div>
+  <div class="ekranlar b1">
+    <div class="ek"><img fetchpriority="low" src="medya/p_pilons.jpg" alt="Pro-Inter kasap ekranı: Pilons de poulet"></div>
+    <div class="ek ek-v"><video id="kasap-video" src="medya/kasap_ekrani.mp4" poster="medya/p_hachee.jpg" muted loop playsinline preload="none" aria-label="Pro-Inter kasap ekranı videosu"></video></div>
+    <div class="ek"><img fetchpriority="low" src="medya/p_cotes.jpg" alt="Pro-Inter kasap ekranı: Côtes de veau"></div>
+  </div>
+  <div class="bantlar b1"><div class="bant"><i style="background-image:url(medya/b_kasap.jpg)"></i></div><div class="bant ters"><i style="background-image:url(medya/b_manav.jpg)"></i></div></div>
+  <p class="kaynak b1">Pro-Inter, Aralık 2026: kasap ekranı videosu, kasap ve manav LED bantları</p>
+</section>
+
+<!-- 13 -->
+<section class="sahne" id="s-yayin" data-ad="Yayın">
+  <h2 class="gir perde" style="--d:.5s">Kampanya değişir, <br>mağaza aynı gün öğrenir.</h2>
+  <p class="yy-saat" id="yy-saat" aria-hidden="true">08.00</p>
+  <div class="yy" id="yy">
+    <div class="yy-ust"><span class="yy-ad">Örnek yayın günü</span><div class="yy-kol"><span>08.00–12.00</span><span>12.00–16.00</span><span>16.00–20.00</span></div></div>
+    <div class="yy-sat"><b class="yy-ad">Cephe</b><div class="yy-kol"><i style="--a:0;--b:3;--c:#FF6B1A;color:#19171C">Haftanın fırsatları</i></div></div>
+    <div class="yy-sat"><b class="yy-ad">Kasap tezgâhı</b><div class="yy-kol"><i style="--a:0;--b:2;--c:#C4135F">Günün et fiyatları</i><i style="--a:2;--b:1;--c:#E9335A">Akşam indirimi</i></div></div>
+    <div class="yy-sat"><b class="yy-ad">Fırın tezgâhı</b><div class="yy-kol"><i style="--a:0;--b:1;--c:#C4135F">Sıcak ekmek</i><i style="--a:1;--b:1;--c:#C4135F">Öğle sandviçi</i><i style="--a:2;--b:1;--c:#C4135F">Günün pastası</i></div></div>
+    <div class="yy-sat"><b class="yy-ad">Hoparlör</b><div class="yy-kol yy-hop"><i style="--a:0;--b:3;--c:#7728D8">Saat başı reyon anonsu</i></div></div>
+    <div class="yy-ibre" id="yy-ibre" aria-hidden="true"></div>
+  </div>
+  <p class="yy-alt gir yuksel" style="--d:1.6s">İçerik uzaktan yükleniyor; şubeye, reyona ve saate göre ayrı akış kuruluyor. İster siz yönetin, ister bize bırakın.</p>
+</section>
+
+<!-- 14 -->
+<section class="sahne" id="s-ses" data-ad="Ses">
+  <h2><span class="gir solar" style="--d:1.3s">Gözünüzü kapatın.</span> <span class="b1 ses-iki">Mağaza hâlâ konuşuyor.</span></h2>
+  <p class="ses-durum" id="ses-durum">Mağaza müziği</p>
+  <blockquote class="b1" id="ses-anons"><span>“Değerli müşterilerimiz,</span> <span>kasap reyonumuzda</span> <span>dana kıyma</span> <span>bugün indirimde.”</span></blockquote>
+  <div class="uclu b1"><div><h3>Sistemi kurarız</h3><p>Mağaza müziğinin arasına anonsu kendiliğinden yerleştiren ses altyapısı.</p></div><div><h3>Anonsları üretiriz</h3><p>Her kampanya için yeni metin ve seslendirme, düzenli olarak.</p></div><div><h3>Müşterinizin dilinde</h3><p>Türkçe, Fransızca ya da mağazanızda hangi dil konuşuluyorsa.</p></div></div>
+  <button type="button" id="ses-tekrar" class="dugme b1">Anonsu yeniden çal</button>
+</section>
+
+<!-- 15 -->
+<section class="sahne" id="s-prointer" data-ad="Pro-Inter">
+  <h2 class="gir perde" style="--d:3.3s">31 metre ışık, iki mağaza.</h2>
+  <p class="pi-sayac" id="pi-sayac" aria-hidden="true">0,00 m</p>
+  <div class="pi-iki">
+    <div class="gir yuksel" style="--d:3.7s"><p class="pi-m">13,12 m</p><p>Pro-Inter Hautepierre, 7 LED ünitesi</p><i style="--w:73.2%;--g:linear-gradient(90deg,#FF6B1A,#DF176F)"></i></div>
+    <div class="gir yuksel" style="--d:3.9s"><p class="pi-m">17,92 m</p><p>Pro-Inter Schweighouse, 10 LED ünitesi</p><i style="--w:100%;--g:linear-gradient(90deg,#DF176F,#8B45EA)"></i></div>
+  </div>
+  <p class="pi-alt gir yuksel" style="--d:4.2s">Fransa’daki iki markette ekranı biz sağladık, içeriğini biz tasarlıyoruz, yayınını İstanbul’dan yönetiyoruz.</p>
+  <p class="kaynak gir solar" style="--d:4.6s">Bantlardaki kareler Aralık 2026 yayınından. Çizgiler ölçekli.</p>
+</section>
+
+<!-- 16 -->
+<section class="sahne" id="s-kampanya" data-ad="Bir kampanya">
+  <h2 class="gir perde" style="--d:.5s">Bir kampanya, beş yüzey.</h2>
+  <div class="km" id="km">
+    <figure class="km-bant" data-r="b_sf" data-f="b_kasap"><div></div><figcaption>LED bant, Pro-Inter</figcaption></figure>
+    <figure class="km-ekran" data-r="p_hachee"><div></div><figcaption>Kasap ekranı</figcaption></figure>
+    <figure class="km-kart" data-r="p_kart"><div></div><figcaption>Tezgâh kartı</figcaption></figure>
+    <figure class="km-kat" data-r="p_katalog"><div></div><figcaption>Katalog</figcaption></figure>
+    <figure class="km-ins" data-r="p_insta"><div></div><figcaption>Instagram</figcaption></figure>
+  </div>
+  <p class="km-soz b1" id="km-soz"><span>Aynı rozet,</span> <span>aynı fiyat kutusu,</span> <span>aynı kırmızı.</span></p>
+</section>
+
+<!-- 17 -->
+<section class="sahne acik" id="s-baslangic" data-ad="Tek reyonla başlayalım">
+  <div class="bs-ust">
+    <h2 class="gir perde" style="--d:.5s">Tek reyonla başlayalım.</h2>
+    <p class="gir yuksel" style="--d:.9s">İlk adım bütün mağaza olmak zorunda değil. En çok beklenen tezgâhı seçer, oradan başlarız.</p>
+  </div>
+  <div class="bs-alan" id="bs-alan"></div>
+  <ol class="bs-adim" id="bs-adim">
+    <li><b>1</b><h3>Keşif</h3><p>Alanı, ölçüyü ve izleme mesafesini belirleriz.</p></li>
+    <li><b>2</b><h3>Projelendirme</h3><p>Doğru ekranı ve taşıyıcı sistemi seçeriz.</p></li>
+    <li><b>3</b><h3>Kurulum</h3><p>Üretim, montaj ve bağlantıları tamamlarız.</p></li>
+    <li><b>4</b><h3>Yayın ve destek</h3><p>İçeriği yükler, kullanımı anlatır, yanınızda kalırız.</p></li>
+  </ol>
+</section>
+
+<!-- 18 -->
+<section class="sahne" id="s-kapanis" data-ad="Kapanış">
+  <div class="kp-duvar" id="kp-duvar"></div>
+  <div class="kp-metin" id="kp-metin">
+    <h2 class="gir perde" style="--d:1.9s">Mağazanız ne söylesin?</h2>
+    <label class="kp-yaz gir yuksel" style="--d:2.7s"><span>Yazın, duvar söylesin</span><input id="kp-girdi" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Mağazanızın adı"></label>
+    <p class="gir yuksel" style="--d:2.4s">Bir fotoğraf ve yaklaşık ölçüler yeter. İlk planı birlikte çıkaralım.</p>
+    <div class="kp-alt gir yuksel" style="--d:3s"><p class="marka"><img src="medya/nuansled_isaret.svg" alt=""><span>NUANS<b>LED</b></span></p><a href="mailto:hello@nuansled.com">hello@nuansled.com</a></div>
+  </div>
+</section>
+</main>
+
+<!-- mağaza planı: durakların ışığı burada birikir -->
+<svg id="plan" viewBox="-2 -2 516 136" aria-hidden="true">
+  <path class="pl-duvar" d="M70 90V1H511V131H70V110"/><path class="pl-yol" d="M2 100H126V44H306V100H452"/>
+  <g data-i="1"><rect x="50" y="2" width="12" height="80"/></g><g data-i="2"><rect x="90" y="113" width="24" height="8"/></g><g data-i="3"><rect x="130" y="10" width="240" height="14"/></g>
+  <g data-i="4"><rect x="152" y="62" width="126" height="9"/></g><rect class="pl-bos" x="152" y="80" width="126" height="9"/>
+  <g data-i="5"><rect x="326" y="64" width="8" height="8"/><rect x="346" y="64" width="8" height="8"/><rect x="366" y="64" width="8" height="8"/><rect x="386" y="64" width="8" height="8"/><rect x="406" y="64" width="8" height="8"/><rect x="426" y="64" width="8" height="8"/></g>
+  <g data-i="6" class="pl-hop"><circle cx="452" cy="36" r="9"/><circle cx="452" cy="36" r="20"/></g>
+  <g data-i="7"><rect x="462" y="80" width="30" height="8"/><rect x="462" y="96" width="30" height="8"/><rect x="462" y="112" width="30" height="8"/></g>
+  <circle id="plan-nokta" r="6" cx="0" cy="0"/>
+</svg>
+
+<nav id="kumanda" aria-label="Sunum kumandası">
+  <ol id="pikseller"></ol>
+  <span id="sayac" aria-live="polite">1 / 18</span>
+  <div class="km-dugme">
+    <button type="button" id="d-genel" title="Bütün sahneler (O)" aria-label="Bütün sahneler"><svg viewBox="0 0 20 20"><path d="M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z"/></svg></button>
+    <button type="button" id="d-ses" title="Ses (M)" aria-label="Sesi kapat" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2z"/><path class="dalga" d="M13.5 6.5a5 5 0 010 7M15.8 4a8.500 8.500 0 010 12"/><path class="capraz" d="M13.500 7.500l5 5m0-5l-5 5"/></svg></button>
+    <button type="button" id="d-tam" title="Tam ekran (F)" aria-label="Tam ekran"><svg viewBox="0 0 20 20"><path d="M2 2h6v2H4v4H2zM12 2h6v6h-2V4h-4zM2 12h2v4h4v2H2zM16 12h2v6h-6v-2h4z"/></svg></button>
+  </div>
+</nav>
+<dialog id="genel" aria-label="Bütün sahneler"><ol id="genel-liste"></ol></dialog>
+<div id="not-kutu" hidden></div>
+
+<script src="js/ses.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/sahneler.js"></script>
+<script src="js/sunum.js"></script>
+</body>
+</html>
